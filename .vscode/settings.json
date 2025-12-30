@@ -1,0 +1,8 @@
+{
+    "python.defaultInterpreterPath": "./venv/bin/python",
+    "editor.tokenColorCustomizations": {
+        "comments": {
+            "fontStyle": ""
+        }
+    }
+}

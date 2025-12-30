@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<body>
+  <h1>Онлайн‑читалка</h1>
+  
+  {% if request.user.is_authenticated %}
+    <p>Привет, {{ request.user.username }}!</p>
+    <a href="{% url 'library:my_library' %}">Моя библиотека</a> |
+    <a href="{% url 'library:user_logout' %}">Выйти</a>
+  {% else %}
+    <p>Пожалуйста, войдите.</p>
+    <a href="{% url 'library:user_login' %}">Войти</a> |
+    <a href="{% url 'library:register' %}">Регистрация</a>
+  {% endif %}
+</body>
+</html>

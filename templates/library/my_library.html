@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<body>
+  <h2>Моя библиотека</h2>
+  <p>
+    <a href="{% url 'library:home' %}">Главная</a> |
+    <a href="{% url 'library:user_logout' %}">Выйти</a>
+  </p>  
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Загрузить</button>
+  </form>
+
+  <hr>
+  <ul>
+  {% for e in entries %}
+    <li>
+      <img src="{% url 'library:book_cover' e.book.id %}" alt="Обложка" style="height:80px; vertical-align:middle;">
+      <strong>{{ e.book.title }}</strong>
+      — <a href="{% url 'library:read_book' e.book.id %}">читать онлайн</a>
+      — файл: <a href="{{ e.book.file.url }}" download>скачать</a>
+      — загружено: {{ e.book.created_at|date:"Y-m-d H:i" }}
+      — статус: {{ e.get_status_display }}
+      — <form action="{% url 'library:update_status' e.id %}" method="post" style="display:inline">
+          {% csrf_token %}
+          <select name="status">
+            <option value="planned" {% if e.status == "planned" %}selected{% endif %}>В планах</option>
+            <option value="reading" {% if e.status == "reading" %}selected{% endif %}>Читается</option>
+            <option value="done" {% if e.status == "done" %}selected{% endif %}>Прочитано</option>
+          </select>
+          <button type="submit">Обновить</button>
+        </form>
+    </li>
+  {% empty %}
+    <li>Пока пусто. Загрузите первую книгу выше.</li>
+  {% endfor %}
+  </ul>
+
+</body>
+</html>

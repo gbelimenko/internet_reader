@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<body>
+  <h2>{{ book.title }}</h2>
+
+  {% if book %}
+    <div>
+      <img src="{% url 'library:book_cover' book.id %}" alt="Обложка книги" style="max-width:200px;">
+    </div>
+  {% endif %}
+
+  <div>
+    {{ content|safe }}
+  </div>
+
+  <form method="post" action="{% url 'library:update_progress' entry.id %}">
+    {% csrf_token %}
+    <input type="hidden" name="chapter" value="{{ chapter|add:1 }}">
+    <button type="submit">Следующая глава</button>
+  </form>
+
+
+
+
+  <p>Прогресс: {{ entry.progress }}%</p>
+
+  <h3>Заметки</h3>
+  <ul>
+    {% for note in notes %}
+      <li>{{ note.text }} ({{ note.created_at|date:"Y-m-d H:i" }})</li>
+    {% empty %}
+      <li>Нет заметок</li>
+    {% endfor %}
+  </ul>
+
+  <form method="post" action="{% url 'library:add_note' book.id %}">
+    {% csrf_token %}
+    <textarea name="text"></textarea>
+    <input type="hidden" name="chapter" value="{{ chapter }}">
+    <button type="submit">Добавить заметку</button>
+  </form>
+</body>
+</html>

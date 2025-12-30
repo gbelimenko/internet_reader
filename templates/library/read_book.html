@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ book.title }}</title>
+</head>
+<body>
+  <h2>{{ book.title }}</h2>
+
+  <!-- Встроенный PDF.js viewer -->
+    <iframe src="{% static 'pdfjs/web/viewer.html' %}?file={{ book.file.url }}"
+        width="100%" height="600px"></iframe>
+
+  <p>Если PDF не открылся, <a href="{{ book.file.url }}" target="_blank">откройте файл напрямую</a>.</p>
+  <a href="{% url 'library:my_library' %}">Назад в библиотеку</a>
+</body>
+</html>
